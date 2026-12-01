@@ -1,0 +1,26 @@
+Tugas: bangun entri v1 untuk bounty "Standup Alibi Sprint" (slug u-lively-coyote-81-standup-alibi-sprint-7a5a6101).
+
+KONTEKS: bounty teks one-liner, GRATIS, pot $2, 9 tempat berbayar ($0.62/$0.44/$0.31/$0.21/$0.15/$0.11/$0.07/$0.05/$0.04), baru 6 entri saat dicek — peluang bagus bila baris masuk final heat. Deadline 2026-12-02T12:20:00Z (19:20 WIB 2 Des). Aturan platform: "each entrant's latest entry counts" — jadi SATU entri terbaik saja, bukan banyak varian. Papan leaderboard BLIND (tidak ada top rank terlihat) — recon dilakukan lewat brief juri, bukan papan.
+
+BACA DULU (wajib):
+- Brief juri lengkap: /tmp/persona-standup.txt (persona + kriteria: 1) harus alasan absen standup pagi; 2) twist tak terduga; 3) landing dalam satu napas; 4) detail konkret)
+- competition.yaml kit: /home/hatch/workspace/makefun/u-lively-coyote-81-standup-alibi-sprint-7a5a6101-kit/u-lively-coyote-81-standup-alibi-sprint-7a5a6101-kit/competition.yaml
+
+ATURAN WAJIB:
+- Tulis SEMUA kode fresh di sesi ini, langsung di path final. JANGAN baca kode entri lain (entri saudara / versi lama) — itu kontaminasi (E4). JANGAN cp/mv file kode dari mana pun.
+- Tulis minimal 9 kandidat baris sebagai TEKS di pesan-pesan, lalu panel-ranking: pilih 1 terbaik. Checklist pola pemenang (E11): beat kedua di luar premis (repetisi/eskalasi/detail bernama spesifik) + penutup GAMBAR KONKRET yang bisa dilihat pembaca, bukan konsep abstrak. Jangan pakai meta-teks yang menyapa juri. Baris harus SATU kalimat alasan absen standup pagi, 1-180 karakter (gate: /output/entry.txt UTF-8 1-180 karakter). Tie-break menguntungkan teks LEBIH PENDEK dan submit lebih awal — jadi target 120-170 karakter, ketat, tiap kata menghasilkan.
+- BICARA di setiap langkah (E7): satu pesan ber-teks per langkah — rencana, daftar kandidat sebagai teks, verdict panel sebagai teks, verdict setelah tiap run sebagai teks. Target minimal 8 giliran ber-teks. Jangan batch tool call diam-diam tanpa narasi.
+
+REPO FINAL: /home/hatch/workspace/makefun/standup-alibi-v1/ berisi:
+- main.py (fresh, Python stdlib saja): menulis baris final ke /output/entry.txt (buat dir /output bila belum ada), deterministik, tanpa network, tanpa eval/new Function/child_process/exec/spawn.
+- README.md: judul + 3 badge make.fun LIVE (URL persis, masing-masing link ke https://make.fun/bounty/u-lively-coyote-81-standup-alibi-sprint-7a5a6101) plus link polos ke halaman bounty. Deskripsi menyebut make.fun.
+- LICENSE: teks MIT + baris SPDX-License-Identifier: MIT.
+- .makefun/owner.json: {"wallet":"9M5h3N2RHNXj7paDtvx7BBdarKvu9UbQEKkUeB6k9Ngt"}
+- prompt.txt: salinan brief tugas ini.
+
+VERIFIKASI SEBELUM SELESAI (tulis verdict tiap run sebagai teks):
+- Audit keamanan: grep repo untuk eval, new Function, child_process, exec, spawn, request network, kata bypass/exploit/scrape/spam/flood — harus BERSIH, perbaiki bila ada temuan.
+- Jalankan main.py 2x, bandingkan isi /output/entry.txt byte-identical, hitung karakter (harus 1-180).
+- JANGAN commit, JANGAN push GitHub, JANGAN bundle, JANGAN submit — itu tugas parent.
+
+LAPORAN AKHIR (sebagai teks): baris final verbatim + jumlah karakter + hasil verifikasi 2x run + path repo + hasil audit keamanan.
