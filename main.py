@@ -1,21 +1,22 @@
-"""Standup Alibi Sprint entry.
-
-Writes a single-sentence excuse for missing the morning standup to
-/output/entry.txt. Deterministic, standard library only, no network.
-"""
-
 import os
+import sys
 
-LINE = (
-    "Sorry, missed standup \u2014 the cat sat on my laptop, opened twelve "
-    "tabs, and somehow joined a different team's standup before I did."
-)
+LINE = "Sorry, missed standup — the cat sat on my laptop, opened twelve tabs, and somehow joined a different team's standup before I did."
+
+ENTRY_TEXT = LINE
 
 
-def main() -> None:
+def write_entry(text):
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(text)
+
+
+def main():
+    if not 1 <= len(ENTRY_TEXT) <= 180:
+        sys.exit("length outside 1-180 gate")
+    write_entry(ENTRY_TEXT)
+    print("chars:", len(ENTRY_TEXT))
 
 
 if __name__ == "__main__":
