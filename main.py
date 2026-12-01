@@ -1,22 +1,23 @@
+#!/usr/bin/env python3
+"""Standup Alibi Sprint entry.
+
+Writes one sentence: the funniest excuse for missing the morning
+standup meeting. Deterministic, stdlib only, no file reads, no
+network, no randomness.
+"""
+
 import os
-import sys
 
-LINE = "Sorry, missed standup — the cat sat on my laptop, opened twelve tabs, and somehow joined a different team's standup before I did."
+ENTRY = (
+    "I missed standup because the lift broke between floors with me, "
+    "a stranger's saxophone, and a man rehearsing his wedding vows."
+)
 
-ENTRY_TEXT = LINE
 
-
-def write_entry(text):
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text)
-
-
-def main():
-    if not 1 <= len(ENTRY_TEXT) <= 180:
-        sys.exit("length outside 1-180 gate")
-    write_entry(ENTRY_TEXT)
-    print("chars:", len(ENTRY_TEXT))
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
